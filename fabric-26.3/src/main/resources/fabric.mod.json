@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "advancedspectate",
+  "version": "${version}",
+  "name": "Fair Player Spectate",
+  "description": "Client-side player spectating with server-synchronized privacy controls.",
+  "authors": ["Julius"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.advancedspectate.FairPlayerSpectate"
+    ],
+    "client": [
+      "com.advancedspectate.client.FairPlayerSpectateClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.166.2+26.3"
+  }
+}

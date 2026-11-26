@@ -1,0 +1,41 @@
+name: Build mod ports
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  fabric-26-3:
+    name: Fabric 26.3 (Java 25)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build Fabric mod
+        working-directory: fabric-26.3
+        run: ./gradlew --no-daemon build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fair-Player-Spectate-Fabric-26.3
+          path: fabric-26.3/build/libs/*.jar
+
+  neoforge-1-21-1:
+    name: NeoForge 1.21.1 (Java 21)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build NeoForge mod
+        working-directory: neoforge-1.21.1
+        run: ./gradlew --no-daemon build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fair-Player-Spectate-NeoForge-1.21.1
+          path: neoforge-1.21.1/build/libs/*.jar
